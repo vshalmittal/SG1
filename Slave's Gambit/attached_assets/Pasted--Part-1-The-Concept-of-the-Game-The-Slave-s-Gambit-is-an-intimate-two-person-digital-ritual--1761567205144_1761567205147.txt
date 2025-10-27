@@ -1,0 +1,112 @@
+
+Part 1: The Concept of the Game
+
+"The Slave's Gambit" is an intimate, two-person digital ritual, not a traditional game. It is designed to facilitate a power exchange dynamic between a Master (Dom) and a Slave (Sub). The application serves as a fully customizable, atmospheric, and interactive framework for a trial of obedience, service, and submission.
+The core narrative is "The Forbidden Map." The Slave is an explorer on a symbolic pilgrimage across a vast, uncharted map of the "Crimson Jungle of Pleasure"—a symbolic territory of her own submission, drawn by her Master. The journey's goal is to navigate this sensual and dangerous landscape from left to right, conquering each "waypoint" to prove her devotion and ultimately earn the right to the rewards she petitions for.
+The experience is fundamentally asymmetrical, divided into three distinct phases:
+The Master's Setup: The Master acts as the "Divine Cartographer." Before the session, the Master accesses a password-protected console to design every aspect of the trial. They write the narrative of the "Contract," name the three Trials (e.g., "The Verdant Borderlands"), and, most importantly, create a custom series of "Slave's Duties" (tasks) for each waypoint on the map.
+The Slave's Gambit: The Slave is the "Explorer." She is the sole player, and her journey is to navigate the map, stop by stop. At each waypoint, she receives a duty from her Master. Upon completing it, she engages in the "Gambit": she must rate her own performance and then submit a "petition" for a reward. This tests her self-awareness and humility.
+The Master's Judgement: After the Slave has completed her journey, the Master initiates the final phase. They review a comprehensive report of every task, rating, and petition. The Master then hand-selects which rewards to grant, culminating in a final "Winnings" page shown to the Slave, which serves as the real-world start of her earned rewards.
+
+Part 2: The Elements of the App (Component Breakdown)
+
+The application is a single-page app, with all content on one HTML file, using JavaScript to show and hide different "Views" (full-screen divs).
+
+View 1: The Main Menu
+
+Look: The entry screen. A dark, elegant central card on a charcoal background.
+Elements:
+Title: "The Slave's Gambit" in a large, serif font.
+Button: "Begin Your Trial": The primary "play" button for the Slave.
+Button: "Understand Your Bond": Takes the Slave to the rules and contract page.
+Button: "Review Submissions": A Master-facing button for the "Judgement" phase.
+Icon (Bottom-Left): "Music Note": Toggles the ambient audio.
+Icon (Bottom-Right): "Key": Access point for the Master's Console.
+
+View 2: "Understand Your Bond" (The Contract)
+
+Look: A tall, scrollable card. A "Back" button is in the top-left.
+Function: This page is dynamically generated from data saved in the Master's Console.
+Elements:
+Dynamic Content: Renders the Master's custom contract (headings, paragraphs, checkbox lists).
+"I Accept My Bond" Button: At the bottom, disabled until all checkboxes are ticked.
+
+View 3: The Master's Console (Password Protected)
+
+Look: A complex, multi-tabbed administrative interface.
+Function: Accessible by clicking the "Key" icon and entering the password: "goodgirl".
+Tabs:
+Tab 1: "Edit Contract": Allows full customization of the "Bond" page, with the ability to add/delete paragraph and checkbox list sections.
+Tab 2: "Edit Trials":
+Level Name Inputs: Three text inputs to edit the names of the levels (e.g., "The Trial of Focus").
+Task Editors: Three sections, one for each level, with dynamic task management (add/delete tasks via buttons next to each textarea).
+Global Buttons: "Save All Changes" and "Back to Main Menu".
+
+View 4: The Game View (The "Forbidden Map")
+
+Look: This is the main gameplay screen, designed as a wide, horizontally progressing map.
+Layout: The view is a container that holds three level containers side-by-side, with only one visible at a time. The overall container will smoothly pan from left to right during level transitions.
+Header:
+Dynamic Title: Displays the editable level name.
+Progress: "Submission Progress: X / Y".
+A "Back" button in the top-left corner.
+Graphical Elements (The Map):
+Background: A high-quality, top-down illustration of a map on dark crimson parchment or leather. The scenery and props are illustrated directly onto the canvas.
+The Path: A glowing crimson line is drawn on the map, winding horizontally from left to right.
+The Stops (Waypoints):
+Inactive: A simple charcoal "X".
+Active: The "X" glows with a pulsing crimson light. This is the only clickable stop.
+Completed: The "X" is replaced by an ornate, shining golden compass rose.
+"Proceed" Button: Appears at the far right of a level's path only when the last stop is completed.
+
+View 5: The Task Modal
+
+Look: A pop-up modal that dims the map in the background.
+Function: The core "Gambit" loop, a 3-step process: Task -> Rating -> Petition.
+
+View 6: "Review Submissions" (Master's Judgement, Part 1)
+
+Look: A new view, accessed from the Main Menu. A "Back" button is in the top-left.
+Function: Where the Master performs the "Judgement."
+Elements:
+A list of all submissions from the last session, each with a checkbox.
+"Grant Selected Rewards" Button: Saves the checked items and navigates to the "Slave's Winnings" page.
+
+View 7: "The Slave's Winnings" (Master's Judgement, Part 2)
+
+Look: A celebratory, Slave-facing screen.
+Elements: A read-only list of only the rewards the Master granted. A "Back to Main Menu" button.
+
+View 8: "Awaiting Judgement" (Slave's End Screen)
+
+Look: A simple, static screen.
+Elements: Concluding text and a "Back to Main Menu" button.
+
+Part 3: Graphic & Audio Details
+
+Graphics: The "Forbidden Map" is a top-down illustration. The crimson parchment, illustrated intimacy props (whips, silk, collars), and dark flora are the primary visual elements. The path is a bright, glowing crimson line that "draws" itself horizontally between waypoints as they are completed (using stroke-dashoffset animation). The stops are charcoal "X"s that pulse crimson when active and become golden compass roses when complete.
+Audio: The audio will be a dark and sensual sound running in the background that sets the ambience for the game.
+Part 4: How the Game Will Be Played (User Flow with Left-to-Right Progression)
+
+Flow 1: The Master's Setup
+Master opens the app, clicks the "Key" icon, and enters "goodgirl".
+In the Master's Console, they customize the Contract and the Trials (level names and tasks).
+They click "Save All Changes" and return to the Main Menu.
+Flow 2: The Slave's Gambit (Gameplay)
+Slave opens the app, clicks "Understand Your Bond" to read the rules and accept the contract.
+Back on the Main Menu, she clicks "Begin Your Trial".
+The Game View appears, showing the "Forbidden Map" for Level 1. The first "X" on the far left of the path is pulsing crimson. The audio starts.
+She clicks the pulsing "X." The Task Modal appears.
+She completes the loop: Perform Task -> Rate Performance -> Petition for Reward -> Submit.
+The modal closes. On the map, the "X" turns into a golden compass rose, and the crimson path animates, "drawing" itself horizontally to the next "X," which now begins to pulse.
+She repeats this loop, moving from left to right across the map.
+After the last stop on the right, the "Proceed" button appears.
+She clicks it. The entire map view performs a smooth horizontal pan to the left, revealing the previously off-screen Level 2 section of the map. The scenery of the map may change to reflect the new, more intense region.
+She repeats the process for Level 2 and then Level 3.
+After completing Level 3, she is automatically sent to the "Awaiting Judgement" screen.
+Flow 3: The Master's Judgement
+Master clicks "Review Submissions" on the Main Menu.
+They review the list and check the boxes for rewards they wish to grant.
+They click "Grant Selected Rewards".
+The app transitions to the "Slave's Winnings" page.
+Master presents this screen to the Slave to reveal her earned rewards.
